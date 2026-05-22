@@ -1,0 +1,51 @@
+/* #region HOME */
+div.style-scope.ytd-rich-grid-renderer  { display: none !important; } /* Hides recommended video grid on homepage */
+#guide-button                            { display: none !important; } /* Hides hamburger menu icon in top-left */
+#guide-content                           { display: none !important; } /* Hides left sidebar navigation panel */
+ytd-notification-topbar-button-renderer  { display: none !important; } /* Hides notification bell in header */
+#container                               { justify-content: center !important; } /* Centres search bar now that sidebar icons are gone */
+#end                                     { min-width: 0px !important; } /* Allows header right-side to shrink when buttons are hidden */
+/* #endregion */
+
+/* #region WATCH */
+#primary                                          { margin-right: 201px; padding-left: 225px; } /* Offsets video player to centre it without the sidebar */
+@media screen and (max-width: 958px) {
+  #primary                                        { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
+}
+#secondary                                        { display: none !important; } /* Hides right-hand sidebar (Up Next, recommendations) */
+.ytd-watch-next-secondary-results-renderer        { display: none !important; } /* Hides recommendations shown below player when zoomed in */
+ytd-metadata-row-container-renderer               { display: none !important; } /* Hides info cards (category, licence) under description */
+#simple-box                                       { display: none !important; } /* Hides comment input box */
+ytd-comments-header-renderer                      { display: none !important; } /* Hides "Comments" heading (left orphaned when input box is removed) */
+#flexible-item-buttons                            { display: none !important; } /* Hides Download and Save buttons under video */
+#button-shape                                     { display: none !important; } /* Hides More (...) button under video */
+#subscribe-button                                 { display: none !important; } /* Hides Subscribe button next to channel name */
+#community-post                                   { display: none !important; } /* Hides Community Post tab in share dialog */
+.html5-endscreen                                  { display: none !important; } /* Hides video grid shown at end of playback */
+ytd-comment-engagement-bar                        { display: none !important; } /* Hides reply/like bar on individual comments */
+#creator-thumbnail                                { display: none !important; } /* Hides creator avatar shown on pinned comment replies */
+#chat-container                                   { display: none !important; } /* Hides "Live chat replay" header in live chat sidebar */
+#teaser-carousel                                  { display: none !important; } /* Hides "Up next" carousel shown in live chat sidebar */
+/* #endregion */
+
+/* #region SEARCH */
+ytd-horizontal-card-list-renderer                                                     { display: none !important; }       /* Hides horizontal card shelves in search results */
+ytd-shelf-renderer                                                                    { display: none !important; }       /* Hides grouped recommendation shelves in results */
+ytd-reel-shelf-renderer                                                               { display: none !important; }       /* Hides Shorts shelf in search results */
+ytd-video-renderer:has(ytd-thumbnail a#thumbnail[href*="/shorts/"]),                                                      /* Hides individual Shorts results */
+ytd-video-renderer:has(a#thumbnail[href*="/shorts/"]),                                                                    /* Hides individual Shorts results */
+ytd-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]) { display: none !important; }  /* Hides individual Shorts results */
+ytd-mini-guide-renderer                                                               { display: none !important; }       /* Hides collapsed left sidebar on search page */
+ytd-channel-renderer                                                                  { display: none !important; }       /* Hides channel cards in search results */
+iron-selector > yt-chip-cloud-chip-renderer:nth-of-type(2)                            { display: none !important; }       /* Hides second search filter chip */
+ytd-search-filter-group-renderer:first-of-type > ytd-search-filter-renderer:nth-of-type(2),
+ytd-search-filter-group-renderer:first-of-type > ytd-search-filter-renderer:nth-of-type(3) { display: none !important; }    /* Hides second and third options in first search filter group */
+grid-shelf-view-model                                                                 { display: none !important; }       /* Hides Shorts grid shelf (alternate element) */
+.ytp-fullscreen-grid-main-content                                                     { display: none !important; }       /* Hides video grid overlay in fullscreen mode */
+.ytp-ce-element                                                                       { display: none !important; }       /* Hides clickable end cards overlaid on video */
+#buttons > ytd-button-renderer > yt-button-shape > button[aria-label="Create"]        { display: none !important; }       /* Hides Create button (targeted by aria-label to avoid collateral) */
+#page-manager                                                                         { margin-left: 0px !important; }    /* Removes left margin on search page left by hidden sidebar */
+a[href*="@"], a[href*="/channel/"]                                                    { pointer-events: none; }           /* Makes channel name and image links unclickable */
+#center > yt-searchbox                                                                { margin: 0 !important; }           /* Removes gap between home icon and search bar */
+#sponsor-button                                                                       { display: none !important; }       /* Hides "Join" button shown on some channels in search results */
+/* #endregion */

@@ -8,14 +8,55 @@ ytd-notification-topbar-button-renderer  { display: none !important; } /* Hides 
 /* #endregion */
 
 /* #region WATCH */
-#primary                                          { margin-right: 201px; padding-left: 225px; } /* Offsets video player to centre it without the sidebar */
+#primary                                          { margin-right: 201px; padding-left: 225px; } /* Centring offset for pages other than watch (watch layout below); revisit with the search page */
 @media screen and (max-width: 958px) {
   #primary                                        { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
 }
-ytd-watch-flexy:has(#secondary ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer, #secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) #primary { margin-right: 0px; padding-left: 0px; } /* Drops centering offset when the sidebar shows a playlist or chapters */
+ytd-watch-flexy #primary                          { margin-right: 0px; padding-left: 0px; } /* Watch page doesn't use the offset (single-column view is left to YouTube) */
 #secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer, ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist or chapters */
 #secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer, ytd-engagement-panel-section-list-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist and the panels container (Up Next, recommendations) */
 #secondary ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-macro-markers"]) { display: none !important; } /* Hides sidebar panels other than chapters (transcript, ads, etc.) */
+
+/* Watch layout (two-column view): YouTube's wrappers dissolve so player, chapters, playlist and #below share one grid */
+ytd-watch-flexy {
+  --mono-gap:      24px;                                         /* Space between player and chapters, and between stacked blocks */
+  --mono-side:     clamp(300px, 24vw, 440px);                    /* Chapters column width, proportional to the window */
+  --mono-room:     190px;                                        /* Height kept clear for header and title, so the player fits on screen */
+  --mono-player-w: min(94vw - var(--mono-gap) - var(--mono-side), (100vh - var(--mono-room)) * 16 / 9); /* Player width: fits the window's width and height, same with or without chapters */
+  --mono-cols:     var(--mono-player-w);                         /* Grid columns: player only */
+  --mono-areas:    "player" "playlist" "below";                  /* Grid order: player, playlist, title to comments */
+}
+ytd-watch-flexy:not([theater]):has(#secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) {
+  --mono-cols:     var(--mono-player-w) var(--mono-side);        /* Adds the chapters column */
+  --mono-areas:    "player chapters" "playlist playlist" "below below"; /* Chapters beside the player */
+}
+ytd-watch-flexy[theater] {
+  --mono-areas:    "player" "chapters" "playlist" "below";       /* Player is full width above, so everything stacks under it */
+}
+
+ytd-watch-flexy[is-two-columns_] {
+  #columns                                        { display: grid !important; grid-template-columns: var(--mono-cols) !important; grid-template-areas: var(--mono-areas) !important; justify-content: center !important; column-gap: var(--mono-gap) !important; row-gap: 0px !important; width: auto !important; max-width: none !important; min-width: 0px !important; margin: 0px !important; padding: var(--mono-gap) 0px 0px !important; } /* One centred grid for the page body */
+  #primary, #primary-inner, #secondary, #secondary-inner { display: contents !important; } /* Dissolves YouTube's wrappers so their children become grid items */
+  #primary-inner > #player                        { grid-area: player !important; min-width: 0px !important; } /* Player */
+  #primary-inner > #below                         { grid-area: below !important; justify-self: center !important; width: var(--mono-player-w) !important; max-width: none !important; min-width: 0px !important; margin-inline: 0px !important; } /* Title to comments: player width, centred on the page */
+  #secondary-inner > :is(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { grid-area: playlist !important; justify-self: center !important; width: var(--mono-player-w) !important; max-width: none !important; min-width: 0px !important; margin-inline: 0px !important; margin-top: var(--mono-gap) !important; } /* Playlist: under the player, player width, centred, full height */
+  #secondary-inner > :has(ytd-engagement-panel-section-list-renderer):not(:has(ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Removes the chapters container while chapters are closed */
+  #secondary-inner :has(ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) { display: contents !important; } /* Dissolves every wrapper around the open chapters panel, however deep */
+  #secondary-inner ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { grid-area: chapters !important; min-width: 0px !important; margin: 0px !important; } /* The chapters panel itself is the grid item */
+}
+
+/* Default view: chapters beside the player, ending exactly at its bottom edge */
+ytd-watch-flexy[is-two-columns_]:not([theater]) {
+  --ytd-watch-flexy-max-player-width: var(--mono-player-w) !important; /* Lets YouTube's player fill its column */
+  --ytd-watch-flexy-min-player-width: var(--mono-player-w) !important; /* Stops YouTube forcing its own minimum player width */
+  #secondary-inner ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { contain: size !important; height: auto !important; max-height: none !important; min-height: 0px !important; align-self: stretch !important; overflow: hidden !important; } /* Ignores YouTube's height and stretches to the player row, so it ends at the player's bottom */
+}
+
+/* Theater view: chapters, playlist and #below stack under the full-width player */
+ytd-watch-flexy[is-two-columns_][theater] {
+  #secondary-inner ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { justify-self: center !important; width: var(--mono-player-w) !important; margin-bottom: var(--mono-gap) !important; } /* Chapters: player width, centred, YouTube's own height */
+  #secondary-inner > :is(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { margin-top: 0px !important; } /* Top gap already comes from the grid's padding or the chapters above */
+}
 .ytd-watch-next-secondary-results-renderer        { display: none !important; } /* Hides recommendations shown below player when zoomed in */
 ytd-metadata-row-container-renderer               { display: none !important; } /* Hides info cards (category, licence) under description */
 #simple-box                                       { display: none !important; } /* Hides comment input box */

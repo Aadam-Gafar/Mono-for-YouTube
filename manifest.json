@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Mono for YouTube",
   "version": "3.0.0",
-  "description": "A distraction-free YouTube extension.",
+  "description": "Enjoy the world's biggest video platform without distractions.",
   "browser_specific_settings": {
     "gecko": {
       "id": "{a6451854-795c-4f40-af7f-6238fb463108}"

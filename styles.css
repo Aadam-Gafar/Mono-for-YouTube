@@ -12,9 +12,10 @@ ytd-notification-topbar-button-renderer  { display: none !important; } /* Hides 
 @media screen and (max-width: 958px) {
   #primary                                        { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
 }
-ytd-watch-flexy:has(#secondary ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer) #primary { margin-right: 0px; padding-left: 0px; } /* Drops centering offset when a playlist is shown in the sidebar */
-#secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer)) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist */
-#secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist (Up Next, recommendations) */
+ytd-watch-flexy:has(#secondary ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer, #secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) #primary { margin-right: 0px; padding-left: 0px; } /* Drops centering offset when the sidebar shows a playlist or chapters */
+#secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer, ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist or chapters */
+#secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer, ytd-engagement-panel-section-list-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist and the panels container (Up Next, recommendations) */
+#secondary ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-macro-markers"]) { display: none !important; } /* Hides sidebar panels other than chapters (transcript, ads, etc.) */
 .ytd-watch-next-secondary-results-renderer        { display: none !important; } /* Hides recommendations shown below player when zoomed in */
 ytd-metadata-row-container-renderer               { display: none !important; } /* Hides info cards (category, licence) under description */
 #simple-box                                       { display: none !important; } /* Hides comment input box */

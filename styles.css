@@ -3,7 +3,8 @@
   --mono-gap:      24px;                                         /* Space between header items, between player and chapters, and between stacked blocks */
   --mono-side:     clamp(300px, 24vw, 440px);                    /* Chapters column width, proportional to the window */
   --mono-room:     190px;                                        /* Height kept clear for header and title, so the player fits on screen */
-  --mono-player-w: min(94vw - var(--mono-gap) - var(--mono-side), (100vh - var(--mono-room)) * 16 / 9); /* Player width, also used for the header on every page */
+  --mono-player-min: 960px;                                      /* Below this, the player stops shrinking to fit short windows (the page scrolls instead) */
+  --mono-player-w: min(94vw - var(--mono-gap) - var(--mono-side), max(var(--mono-player-min), (100vh - var(--mono-room)) * 16 / 9)); /* Player width, also used for the header on every page */
   --mono-chip-gap: 8px;                                          /* Space between search chips, and between the chips and Filters (YouTube's own chip spacing) */
 }
 /* #endregion */

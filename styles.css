@@ -118,3 +118,7 @@ a[href*="@"], a[href*="/channel/"]                                              
 ytd-expandable-metadata-renderer                                                      { display: none !important; /* Hides the metadata under Search results */ }
 ytd-badge-supported-renderer                                                          { display: none !important; /* Hides the badges under Search results */ }
 /* #endregion */
+
+/* #region CHANNEL */
+ytd-browse[page-subtype="channels"]                                                   { display: none !important; }       /* Hides channel pages entirely, in case one is opened by typing its URL */
+/* #endregion */

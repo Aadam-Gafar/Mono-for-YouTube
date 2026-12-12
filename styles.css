@@ -39,16 +39,16 @@ ytd-notification-topbar-button-renderer  { display: none !important; } /* Hides 
   #primary                                        { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
 }
 ytd-watch-flexy #primary                          { margin-right: 0px; padding-left: 0px; } /* Watch page doesn't use the offset (single-column view is left to YouTube) */
-#secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer, ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist or chapters */
+#secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer, ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist or an open "In this video" panel (chapters, transcript, etc.) */
 #secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer, ytd-engagement-panel-section-list-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist and the panels container (Up Next, recommendations) */
-#secondary ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-macro-markers"]) { display: none !important; } /* Hides sidebar panels other than chapters (transcript, ads, etc.) */
+#secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-ads"] { display: none !important; } /* Hides ad panels in the sidebar; every other panel ("In this video": chapters, transcript, etc.) can show */
 
 /* Watch layout (two-column view): YouTube's wrappers dissolve so player, chapters, playlist and #below share one grid */
 ytd-watch-flexy {
   --mono-cols:     var(--mono-player-w);                         /* Grid columns: player only (sizes are in the SIZES region) */
   --mono-areas:    "player" "playlist" "below";                  /* Grid order: player, playlist, title to comments */
 }
-ytd-watch-flexy:not([theater]):has(#secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) {
+ytd-watch-flexy:not([theater]):has(#secondary ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) {
   --mono-cols:     var(--mono-player-w) var(--mono-side);        /* Adds the chapters column */
   --mono-areas:    "player chapters" "playlist playlist" "below below"; /* Chapters beside the player */
 }
@@ -62,21 +62,21 @@ ytd-watch-flexy[is-two-columns_] {
   #primary-inner > #player                        { grid-area: player !important; min-width: 0px !important; } /* Player */
   #primary-inner > #below                         { grid-area: below !important; justify-self: center !important; width: var(--mono-player-w) !important; max-width: none !important; min-width: 0px !important; margin-inline: 0px !important; } /* Title to comments: player width, centred on the page */
   #secondary-inner > :is(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { grid-area: playlist !important; justify-self: center !important; width: var(--mono-player-w) !important; max-width: none !important; min-width: 0px !important; margin-inline: 0px !important; margin-top: var(--mono-gap) !important; } /* Playlist: under the player, player width, centred, full height */
-  #secondary-inner > :has(ytd-engagement-panel-section-list-renderer):not(:has(ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Removes the chapters container while chapters are closed */
-  #secondary-inner :has(ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) { display: contents !important; } /* Dissolves every wrapper around the open chapters panel, however deep */
-  #secondary-inner ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { grid-area: chapters !important; min-width: 0px !important; margin: 0px !important; } /* The chapters panel itself is the grid item */
+  #secondary-inner > :has(ytd-engagement-panel-section-list-renderer):not(:has(ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Removes the chapters container while chapters are closed */
+  #secondary-inner :has(ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) { display: contents !important; } /* Dissolves every wrapper around the open chapters panel, however deep */
+  #secondary-inner ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { grid-area: chapters !important; min-width: 0px !important; margin: 0px !important; } /* The chapters panel itself is the grid item */
 }
 
 /* Default view: chapters beside the player, ending exactly at its bottom edge */
 ytd-watch-flexy[is-two-columns_]:not([theater]) {
   --ytd-watch-flexy-max-player-width: var(--mono-player-w) !important; /* Lets YouTube's player fill its column */
   --ytd-watch-flexy-min-player-width: var(--mono-player-w) !important; /* Stops YouTube forcing its own minimum player width */
-  #secondary-inner ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { contain: size !important; height: auto !important; max-height: none !important; min-height: 0px !important; align-self: stretch !important; overflow: hidden !important; } /* Ignores YouTube's height and stretches to the player row, so it ends at the player's bottom */
+  #secondary-inner ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { contain: size !important; height: auto !important; max-height: none !important; min-height: 0px !important; align-self: stretch !important; overflow: hidden !important; } /* Ignores YouTube's height and stretches to the player row, so it ends at the player's bottom */
 }
 
 /* Theater view: chapters, playlist and #below stack under the full-width player */
 ytd-watch-flexy[is-two-columns_][theater] {
-  #secondary-inner ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { justify-self: center !important; width: var(--mono-player-w) !important; margin-bottom: var(--mono-gap) !important; } /* Chapters: player width, centred, YouTube's own height */
+  #secondary-inner ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { justify-self: center !important; width: var(--mono-player-w) !important; margin-bottom: var(--mono-gap) !important; } /* Chapters: player width, centred, YouTube's own height */
   #secondary-inner > :is(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { margin-top: 0px !important; } /* Top gap already comes from the grid's padding or the chapters above */
 }
 .ytd-watch-next-secondary-results-renderer        { display: none !important; } /* Hides recommendations shown below player when zoomed in */

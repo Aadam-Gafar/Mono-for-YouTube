@@ -1,10 +1,32 @@
+/* #region SIZES */
+:root {
+  --mono-gap:      24px;                                         /* Space between header items, between player and chapters, and between stacked blocks */
+  --mono-side:     clamp(300px, 24vw, 440px);                    /* Chapters column width, proportional to the window */
+  --mono-room:     190px;                                        /* Height kept clear for header and title, so the player fits on screen */
+  --mono-player-w: min(94vw - var(--mono-gap) - var(--mono-side), (100vh - var(--mono-room)) * 16 / 9); /* Player width, also used for the header on every page */
+}
+/* #endregion */
+
+/* #region HEADER */
+@media screen and (min-width: 1002px) { /* YouTube's two-column switch; below it the header is YouTube's own */
+  ytd-masthead #container                    { width: var(--mono-player-w) !important; margin: 0 auto !important; padding: 0px !important; justify-content: flex-start !important; gap: var(--mono-gap) !important; } /* Header row: player width, centred, one gap between items */
+  ytd-masthead #start, ytd-masthead #end     { flex: none !important; min-width: 0px !important; margin: 0px !important; } /* Logo and buttons keep their natural width */
+  ytd-masthead #center                       { flex: 1 1 auto !important; min-width: 0px !important; max-width: none !important; margin: 0px !important; gap: var(--mono-gap) !important; } /* Search area fills the rest */
+  ytd-masthead #logo-icon                    { padding-left: 0px !important; } /* Logo flush with the player's left edge (right padding kept so "GB" stays put) */
+  ytd-masthead yt-searchbox                  { flex: 1 1 auto !important; max-width: none !important; margin: 0px !important; padding-inline: 0px !important; } /* Search box fills the search area */
+  ytd-masthead .ytSearchboxComponentInputBox { margin-left: 0px !important; } /* Removes the 32px kept free for the focus icon */
+  ytd-masthead #voice-search-button          { margin: 0px !important; } /* Mic spacing comes from the gap */
+  ytd-masthead #avatar-btn                   { padding: 0px !important; } /* Avatar flush with the player's right edge */
+  ytd-masthead #avatar-btn > yt-img-shadow   { margin: 0px !important; } /* Avatar flush with the player's right edge */
+}
+ytd-masthead #buttons > ytd-button-renderer:has(button[aria-label="Create"]) { display: none !important; } /* Hides the whole Create button, so it leaves no empty slot */
+/* #endregion */
+
 /* #region HOME */
 div.style-scope.ytd-rich-grid-renderer  { display: none !important; } /* Hides recommended video grid on homepage */
 #guide-button                            { display: none !important; } /* Hides hamburger menu icon in top-left */
 #guide-content                           { display: none !important; } /* Hides left sidebar navigation panel */
 ytd-notification-topbar-button-renderer  { display: none !important; } /* Hides notification bell in header */
-#container                               { justify-content: center !important; } /* Centres search bar now that sidebar icons are gone */
-#end                                     { min-width: 0px !important; } /* Allows header right-side to shrink when buttons are hidden */
 /* #endregion */
 
 /* #region WATCH */
@@ -19,11 +41,7 @@ ytd-watch-flexy #primary                          { margin-right: 0px; padding-l
 
 /* Watch layout (two-column view): YouTube's wrappers dissolve so player, chapters, playlist and #below share one grid */
 ytd-watch-flexy {
-  --mono-gap:      24px;                                         /* Space between player and chapters, and between stacked blocks */
-  --mono-side:     clamp(300px, 24vw, 440px);                    /* Chapters column width, proportional to the window */
-  --mono-room:     190px;                                        /* Height kept clear for header and title, so the player fits on screen */
-  --mono-player-w: min(94vw - var(--mono-gap) - var(--mono-side), (100vh - var(--mono-room)) * 16 / 9); /* Player width: fits the window's width and height, same with or without chapters */
-  --mono-cols:     var(--mono-player-w);                         /* Grid columns: player only */
+  --mono-cols:     var(--mono-player-w);                         /* Grid columns: player only (sizes are in the SIZES region) */
   --mono-areas:    "player" "playlist" "below";                  /* Grid order: player, playlist, title to comments */
 }
 ytd-watch-flexy:not([theater]):has(#secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-macro-markers"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) {
@@ -87,9 +105,7 @@ ytd-search-filter-group-renderer:first-of-type > ytd-search-filter-renderer:nth-
 grid-shelf-view-model                                                                 { display: none !important; }       /* Hides Shorts grid shelf (alternate element) */
 .ytp-fullscreen-grid-main-content                                                     { display: none !important; }       /* Hides video grid overlay in fullscreen mode */
 .ytp-ce-element                                                                       { display: none !important; }       /* Hides clickable end cards overlaid on video */
-#buttons > ytd-button-renderer > yt-button-shape > button[aria-label="Create"]        { display: none !important; }       /* Hides Create button (targeted by aria-label to avoid collateral) */
 #page-manager                                                                         { margin-left: 0px !important; }    /* Removes left margin on search page left by hidden sidebar */
 a[href*="@"], a[href*="/channel/"]                                                    { pointer-events: none; }           /* Makes channel name and image links unclickable */
-#center > yt-searchbox                                                                { margin: 0 !important; }           /* Removes gap between home icon and search bar */
 #sponsor-button                                                                       { display: none !important; }       /* Hides "Join" button shown on some channels in search results */
 /* #endregion */

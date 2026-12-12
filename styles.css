@@ -119,6 +119,7 @@ a[href*="@"], a[href*="/channel/"]                                              
 }
 ytd-expandable-metadata-renderer                                                      { display: none !important; /* Hides the metadata under Search results */ }
 ytd-badge-supported-renderer                                                          { display: none !important; /* Hides the badges under Search results */ }
+yt-official-card-view-model                                                           { display: none !important; }       /* Hides official cards */
 /* #endregion */
 
 /* #region CHANNEL */

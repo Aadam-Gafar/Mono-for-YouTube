@@ -13,7 +13,9 @@
   ytd-masthead #container                    { width: var(--mono-player-w) !important; margin: 0 auto !important; padding: 0px !important; justify-content: flex-start !important; gap: var(--mono-gap) !important; } /* Header row: player width, centred, one gap between items */
   ytd-masthead #start, ytd-masthead #end     { flex: none !important; min-width: 0px !important; margin: 0px !important; } /* Logo and buttons keep their natural width */
   ytd-masthead #center                       { flex: 1 1 auto !important; min-width: 0px !important; max-width: none !important; margin: 0px !important; gap: var(--mono-gap) !important; } /* Search area fills the rest */
-  ytd-masthead #logo-icon                    { padding-left: 0px !important; } /* Logo flush with the player's left edge (right padding kept so "GB" stays put) */
+  ytd-masthead ytd-topbar-logo-renderer      { width: auto !important; flex: none !important; } /* YouTube fixes this at 129px; let it shrink to the logo so no empty space is left after it */
+  ytd-masthead #logo-icon                    { padding-inline: 0px !important; } /* Logo flush with the player's left edge; no right padding, so "GB" sets the logo's right edge */
+  ytd-masthead #country-code                 { margin-left: 4px !important; } /* "GB" sits 4px after the logo (YouTube's own offset) and counts as part of it, so the gap to the search bar starts where "GB" ends */
   ytd-masthead yt-searchbox                  { flex: 1 1 auto !important; max-width: none !important; margin: 0px !important; padding-inline: 0px !important; } /* Search box fills the search area */
   ytd-masthead .ytSearchboxComponentInputBox { margin-left: 0px !important; } /* Removes the 32px kept free for the focus icon */
   ytd-masthead #voice-search-button          { margin: 0px !important; } /* Mic spacing comes from the gap */

@@ -118,8 +118,9 @@ a[href*="@"], a[href*="/channel/"]                                              
   ytd-search-header-renderer iron-selector#chips                                      { display: inline-flex !important; gap: var(--mono-chip-gap) !important; margin: 0px !important; padding: 0px !important; } /* Chips spaced by one gap */
   ytd-search-header-renderer #chips > yt-chip-cloud-chip-renderer                     { margin-right: 0px !important; } /* Gap replaces each chip's own 8px margin, so none trails the last chip */
 }
-#expandable-metadata                                                      { display: none !important; /* Hides the metadata under Search results */ }
-yt-official-card-view-model                                                           { display: none !important; }       /* Hides official cards */
+#expandable-metadata {display: none !important; } /* Hides the metadata under Search results */
+ytd-badge-supported-renderer { display: none !important;  }  
+ytd-badge-supported-renderer { display: none !important; }  yt-official-card-view-model                                                           { display: none !important; }       /* Hides official cards */
 /* #endregion */
 
 /* #region CHANNEL */

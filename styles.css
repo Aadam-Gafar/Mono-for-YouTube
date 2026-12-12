@@ -4,6 +4,7 @@
   --mono-side:     clamp(300px, 24vw, 440px);                    /* Chapters column width, proportional to the window */
   --mono-room:     190px;                                        /* Height kept clear for header and title, so the player fits on screen */
   --mono-player-w: min(94vw - var(--mono-gap) - var(--mono-side), (100vh - var(--mono-room)) * 16 / 9); /* Player width, also used for the header on every page */
+  --mono-chip-gap: 8px;                                          /* Space between search chips, and between the chips and Filters (YouTube's own chip spacing) */
 }
 /* #endregion */
 
@@ -108,4 +109,10 @@ grid-shelf-view-model                                                           
 #page-manager                                                                         { margin-left: 0px !important; }    /* Removes left margin on search page left by hidden sidebar */
 a[href*="@"], a[href*="/channel/"]                                                    { pointer-events: none; }           /* Makes channel name and image links unclickable */
 #sponsor-button                                                                       { display: none !important; }       /* Hides "Join" button shown on some channels in search results */
+@media screen and (min-width: 1002px) { /* Same switch as the header; below it the chips row is YouTube's own */
+  ytd-search-header-renderer                                                          { width: var(--mono-player-w) !important; margin-inline: auto !important; justify-content: safe center !important; gap: var(--mono-chip-gap) !important; } /* Chips row: header width, chips and Filters centred as one group */
+  ytd-search-header-renderer #chip-bar                                                { flex: 0 1 auto !important; min-width: 0px !important; } /* Chip bar hugs its chips instead of stretching (shrinks and scrolls if there are too many) */
+  ytd-search-header-renderer iron-selector#chips                                      { display: inline-flex !important; gap: var(--mono-chip-gap) !important; margin: 0px !important; padding: 0px !important; } /* Chips spaced by one gap */
+  ytd-search-header-renderer #chips > yt-chip-cloud-chip-renderer                     { margin-right: 0px !important; } /* Gap replaces each chip's own 8px margin, so none trails the last chip */
+}
 /* #endregion */

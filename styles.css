@@ -12,7 +12,9 @@ ytd-notification-topbar-button-renderer  { display: none !important; } /* Hides 
 @media screen and (max-width: 958px) {
   #primary                                        { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
 }
-#secondary                                        { display: none !important; } /* Hides right-hand sidebar (Up Next, recommendations) */
+ytd-watch-flexy:has(#secondary ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer) #primary { margin-right: 0px; padding-left: 0px; } /* Drops centering offset when a playlist is shown in the sidebar */
+#secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer)) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist */
+#secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist (Up Next, recommendations) */
 .ytd-watch-next-secondary-results-renderer        { display: none !important; } /* Hides recommendations shown below player when zoomed in */
 ytd-metadata-row-container-renderer               { display: none !important; } /* Hides info cards (category, licence) under description */
 #simple-box                                       { display: none !important; } /* Hides comment input box */

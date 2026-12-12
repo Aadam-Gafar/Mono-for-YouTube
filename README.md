@@ -47,7 +47,7 @@
 
 ## What it keeps
 
-Everything you actually need: the search bar, the video player, comments (read-only), the description, and your account controls.
+Everything you actually need: the search bar, the video player, comments (read-only), the description, the playlist panel when you're watching a playlist, and your account controls.
 
 ### Themes
 

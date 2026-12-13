@@ -1,20 +1,83 @@
+/* #region SIZES */
+:root {
+  --mono-gap:      24px;                                         /* Space between header items, between player and chapters, and between stacked blocks */
+  --mono-side:     clamp(300px, 24vw, 440px);                    /* Chapters column width, proportional to the window */
+  --mono-room:     190px;                                        /* Height kept clear for header and title, so the player fits on screen */
+  --mono-player-min: 960px;                                      /* Below this, the player stops shrinking to fit short windows (the page scrolls instead) */
+  --mono-player-w: min(94vw - var(--mono-gap) - var(--mono-side), max(var(--mono-player-min), (100vh - var(--mono-room)) * 16 / 9)); /* Player width, also used for the header on every page */
+  --mono-chip-gap: 8px;                                          /* Space between search chips, and between the chips and Filters (YouTube's own chip spacing) */
+}
+/* #endregion */
+
+/* #region HEADER */
+@media screen and (min-width: 1002px) { /* YouTube's two-column switch; below it the header is YouTube's own */
+  ytd-masthead #container                    { width: var(--mono-player-w) !important; margin: 0 auto !important; padding: 0px !important; justify-content: flex-start !important; gap: var(--mono-gap) !important; } /* Header row: player width, centred, one gap between items */
+  ytd-masthead #start, ytd-masthead #end     { flex: none !important; min-width: 0px !important; margin: 0px !important; } /* Logo and buttons keep their natural width */
+  ytd-masthead #center                       { flex: 1 1 auto !important; min-width: 0px !important; max-width: none !important; margin: 0px !important; gap: var(--mono-gap) !important; } /* Search area fills the rest */
+  ytd-masthead ytd-topbar-logo-renderer      { width: auto !important; flex: none !important; } /* YouTube fixes this at 129px; let it shrink to the logo so no empty space is left after it */
+  ytd-masthead #logo-icon                    { padding-inline: 0px !important; } /* Logo flush with the player's left edge; no right padding, so "GB" sets the logo's right edge */
+  ytd-masthead #country-code                 { margin-left: 4px !important; } /* "GB" sits 4px after the logo (YouTube's own offset) and counts as part of it, so the gap to the search bar starts where "GB" ends */
+  ytd-masthead yt-searchbox                  { flex: 1 1 auto !important; max-width: none !important; margin: 0px !important; padding-inline: 0px !important; } /* Search box fills the search area */
+  ytd-masthead .ytSearchboxComponentInputBox { margin-left: 0px !important; } /* Removes the 32px kept free for the focus icon */
+  ytd-masthead #voice-search-button          { margin: 0px !important; } /* Mic spacing comes from the gap */
+  ytd-masthead #avatar-btn                   { padding: 0px !important; } /* Avatar flush with the player's right edge */
+  ytd-masthead #avatar-btn > yt-img-shadow   { margin: 0px !important; } /* Avatar flush with the player's right edge */
+}
+ytd-masthead #buttons > ytd-button-renderer:has(button[aria-label="Create"]) { display: none !important; } /* Hides the whole Create button, so it leaves no empty slot */
+/* #endregion */
+
 /* #region HOME */
 div.style-scope.ytd-rich-grid-renderer  { display: none !important; } /* Hides recommended video grid on homepage */
 #guide-button                            { display: none !important; } /* Hides hamburger menu icon in top-left */
 #guide-content                           { display: none !important; } /* Hides left sidebar navigation panel */
 ytd-notification-topbar-button-renderer  { display: none !important; } /* Hides notification bell in header */
-#container                               { justify-content: center !important; } /* Centres search bar now that sidebar icons are gone */
-#end                                     { min-width: 0px !important; } /* Allows header right-side to shrink when buttons are hidden */
 /* #endregion */
 
 /* #region WATCH */
-#primary                                          { margin-right: 201px; padding-left: 225px; } /* Offsets video player to centre it without the sidebar */
+ytd-search #primary                               { margin-right: 201px; padding-left: 225px; } /* Centring offset for search results only (other pages, e.g. shows and playlists, keep YouTube's width); revisit with the search page */
 @media screen and (max-width: 958px) {
-  #primary                                        { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
+  ytd-search #primary                             { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
 }
-ytd-watch-flexy:has(#secondary ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer) #primary { margin-right: 0px; padding-left: 0px; } /* Drops centering offset when a playlist is shown in the sidebar */
-#secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer)) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist */
-#secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist (Up Next, recommendations) */
+#secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer, ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist or an open "In this video" panel (chapters, transcript, etc.) */
+#secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer, ytd-engagement-panel-section-list-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist and the panels container (Up Next, recommendations) */
+#secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-ads"] { display: none !important; } /* Hides ad panels in the sidebar; every other panel ("In this video": chapters, transcript, etc.) can show */
+
+/* Watch layout (two-column view): YouTube's wrappers dissolve so player, chapters, playlist and #below share one grid */
+ytd-watch-flexy {
+  --mono-cols:     var(--mono-player-w);                         /* Grid columns: player only (sizes are in the SIZES region) */
+  --mono-areas:    "player" "playlist" "below";                  /* Grid order: player, playlist, title to comments */
+}
+ytd-watch-flexy:not([theater]):has(#secondary ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) {
+  --mono-cols:     var(--mono-player-w) var(--mono-side);        /* Adds the chapters column */
+  --mono-areas:    "player chapters" "playlist playlist" "below below"; /* Chapters beside the player */
+}
+ytd-watch-flexy[theater] {
+  --mono-areas:    "player" "chapters" "playlist" "below";       /* Player is full width above, so everything stacks under it */
+}
+
+ytd-watch-flexy[is-two-columns_] {
+  #columns                                        { display: grid !important; grid-template-columns: var(--mono-cols) !important; grid-template-areas: var(--mono-areas) !important; justify-content: center !important; column-gap: var(--mono-gap) !important; row-gap: 0px !important; width: auto !important; max-width: none !important; min-width: 0px !important; margin: 0px !important; padding: var(--mono-gap) 0px 0px !important; } /* One centred grid for the page body */
+  #primary, #primary-inner, #secondary, #secondary-inner { display: contents !important; } /* Dissolves YouTube's wrappers so their children become grid items */
+  #primary-inner > #player                        { grid-area: player !important; min-width: 0px !important; } /* Player */
+  #primary-inner > #below                         { grid-area: below !important; justify-self: center !important; width: var(--mono-player-w) !important; max-width: none !important; min-width: 0px !important; margin-inline: 0px !important; } /* Title to comments: player width, centred on the page */
+  #secondary-inner > :is(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { grid-area: playlist !important; justify-self: center !important; width: var(--mono-player-w) !important; max-width: none !important; min-width: 0px !important; margin-inline: 0px !important; margin-top: var(--mono-gap) !important; } /* Playlist: under the player, player width, centred, full height */
+  #secondary-inner > :has(ytd-engagement-panel-section-list-renderer):not(:has(ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Removes the chapters container while chapters are closed */
+  #secondary-inner :has(ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) { display: contents !important; } /* Dissolves every wrapper around the open chapters panel, however deep */
+  #secondary-inner ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { grid-area: chapters !important; min-width: 0px !important; margin: 0px !important; } /* The chapters panel itself is the grid item */
+}
+
+/* Default view: chapters beside the player, ending exactly at its bottom edge */
+ytd-watch-flexy[is-two-columns_]:not([theater]) {
+  --ytd-watch-flexy-max-player-width: var(--mono-player-w) !important; /* Lets YouTube's player fill its column */
+  --ytd-watch-flexy-min-player-width: var(--mono-player-w) !important; /* Stops YouTube forcing its own minimum player width */
+  #secondary-inner ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { contain: size !important; height: auto !important; max-height: none !important; min-height: 0px !important; align-self: stretch !important; overflow: hidden !important; } /* Ignores YouTube's height and stretches to the player row, so it ends at the player's bottom */
+}
+
+/* Theater view: chapters, playlist and #below stack under the full-width player */
+ytd-watch-flexy[is-two-columns_][theater] {
+  #secondary-inner ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { justify-self: center !important; width: var(--mono-player-w) !important; margin-bottom: var(--mono-gap) !important; } /* Chapters: player width, centred, YouTube's own height */
+  #secondary-inner > :is(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { margin-top: 0px !important; } /* Top gap already comes from the grid's padding or the chapters above */
+}
 .ytd-watch-next-secondary-results-renderer        { display: none !important; } /* Hides recommendations shown below player when zoomed in */
 ytd-metadata-row-container-renderer               { display: none !important; } /* Hides info cards (category, licence) under description */
 #simple-box                                       { display: none !important; } /* Hides comment input box */
@@ -45,9 +108,20 @@ ytd-search-filter-group-renderer:first-of-type > ytd-search-filter-renderer:nth-
 grid-shelf-view-model                                                                 { display: none !important; }       /* Hides Shorts grid shelf (alternate element) */
 .ytp-fullscreen-grid-main-content                                                     { display: none !important; }       /* Hides video grid overlay in fullscreen mode */
 .ytp-ce-element                                                                       { display: none !important; }       /* Hides clickable end cards overlaid on video */
-#buttons > ytd-button-renderer > yt-button-shape > button[aria-label="Create"]        { display: none !important; }       /* Hides Create button (targeted by aria-label to avoid collateral) */
-#page-manager                                                                         { margin-left: 0px !important; }    /* Removes left margin on search page left by hidden sidebar */
+#page-manager:has(> ytd-search:not([hidden]))                                         { margin-left: 0px !important; }    /* Removes left margin on search page left by hidden sidebar (search only; other pages position content around it) */
 a[href*="@"], a[href*="/channel/"]                                                    { pointer-events: none; }           /* Makes channel name and image links unclickable */
-#center > yt-searchbox                                                                { margin: 0 !important; }           /* Removes gap between home icon and search bar */
 #sponsor-button                                                                       { display: none !important; }       /* Hides "Join" button shown on some channels in search results */
+@media screen and (min-width: 1002px) { /* Same switch as the header; below it the chips row is YouTube's own */
+  ytd-search-header-renderer                                                          { width: var(--mono-player-w) !important; margin-inline: auto !important; justify-content: safe center !important; gap: var(--mono-chip-gap) !important; } /* Chips row: header width, chips and Filters centred as one group */
+  ytd-search-header-renderer #chip-bar                                                { flex: 0 1 auto !important; min-width: 0px !important; } /* Chip bar hugs its chips instead of stretching (shrinks and scrolls if there are too many) */
+  ytd-search-header-renderer iron-selector#chips                                      { display: inline-flex !important; gap: var(--mono-chip-gap) !important; margin: 0px !important; padding: 0px !important; } /* Chips spaced by one gap */
+  ytd-search-header-renderer #chips > yt-chip-cloud-chip-renderer                     { margin-right: 0px !important; } /* Gap replaces each chip's own 8px margin, so none trails the last chip */
+}
+#expandable-metadata {display: none !important; } /* Hides the metadata under Search results */
+ytd-badge-supported-renderer { display: none !important;  }  
+ytd-badge-supported-renderer { display: none !important; }  yt-official-card-view-model                                                           { display: none !important; }       /* Hides official cards */
+/* #endregion */
+
+/* #region CHANNEL */
+ytd-browse[page-subtype="channels"]                                                   { display: none !important; }       /* Hides channel pages entirely, in case one is opened by typing its URL */
 /* #endregion */

@@ -34,11 +34,10 @@ ytd-notification-topbar-button-renderer  { display: none !important; } /* Hides 
 /* #endregion */
 
 /* #region WATCH */
-#primary                                          { margin-right: 201px; padding-left: 225px; } /* Centring offset for pages other than watch (watch layout below); revisit with the search page */
+ytd-search #primary                               { margin-right: 201px; padding-left: 225px; } /* Centring offset for search results only (other pages, e.g. shows and playlists, keep YouTube's width); revisit with the search page */
 @media screen and (max-width: 958px) {
-  #primary                                        { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
+  ytd-search #primary                             { margin-right: 0px; padding-left: 0px; } /* Resets centering offset on narrow screens */
 }
-ytd-watch-flexy #primary                          { margin-right: 0px; padding-left: 0px; } /* Watch page doesn't use the offset (single-column view is left to YouTube) */
 #secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]) ytd-playlist-panel-video-renderer, ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; } /* Collapses right-hand sidebar unless it holds a playlist or an open "In this video" panel (chapters, transcript, etc.) */
 #secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer, ytd-engagement-panel-section-list-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist and the panels container (Up Next, recommendations) */
 #secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-ads"] { display: none !important; } /* Hides ad panels in the sidebar; every other panel ("In this video": chapters, transcript, etc.) can show */
@@ -109,7 +108,7 @@ ytd-search-filter-group-renderer:first-of-type > ytd-search-filter-renderer:nth-
 grid-shelf-view-model                                                                 { display: none !important; }       /* Hides Shorts grid shelf (alternate element) */
 .ytp-fullscreen-grid-main-content                                                     { display: none !important; }       /* Hides video grid overlay in fullscreen mode */
 .ytp-ce-element                                                                       { display: none !important; }       /* Hides clickable end cards overlaid on video */
-#page-manager                                                                         { margin-left: 0px !important; }    /* Removes left margin on search page left by hidden sidebar */
+#page-manager:has(> ytd-search:not([hidden]))                                         { margin-left: 0px !important; }    /* Removes left margin on search page left by hidden sidebar (search only; other pages position content around it) */
 a[href*="@"], a[href*="/channel/"]                                                    { pointer-events: none; }           /* Makes channel name and image links unclickable */
 #sponsor-button                                                                       { display: none !important; }       /* Hides "Join" button shown on some channels in search results */
 @media screen and (min-width: 1002px) { /* Same switch as the header; below it the chips row is YouTube's own */

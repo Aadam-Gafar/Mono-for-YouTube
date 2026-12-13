@@ -8,20 +8,14 @@
 
 </div>
 
-A browser extension that makes YouTube less distracting. CSS only.
-
----
-
-**Hides**
-- Feeds
-- Recommendations
-- Most sidebars
-- Shorts
-- Channel pages
-- Engagement buttons
-- Metadata
-
-Night mode works as usual.
+## Features
+- Redesigned UI
+- No feeds
+- No recommendations
+- No Shorts
+- No channel pages
+- No engagement buttons
+- No scripts, just CSS
 
 ## Install
 

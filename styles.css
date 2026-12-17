@@ -42,7 +42,7 @@ ytd-search #primary                               { margin-right: 201px; padding
 #secondary-inner > :not(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer, ytd-engagement-panel-section-list-renderer)) { display: none !important; } /* Hides everything in the sidebar except the playlist and the panels container (Up Next, recommendations) */
 #secondary ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-ads"] { display: none !important; } /* Hides ad panels in the sidebar; every other panel ("In this video": chapters, transcript, etc.) can show */
 
-/* Watch layout (two-column view): YouTube's wrappers dissolve so player, chapters, playlist and #below share one grid */
+/* Watch layout (two-column view): YouTube's wrappers dissolve so player, chapters, playlist and #below share one grid. Off in fullscreen, which is left to YouTube (it hides #columns there) */
 ytd-watch-flexy {
   --mono-cols:     var(--mono-player-w);                         /* Grid columns: player only (sizes are in the SIZES region) */
   --mono-areas:    "player" "playlist" "below";                  /* Grid order: player, playlist, title to comments */
@@ -55,7 +55,7 @@ ytd-watch-flexy[theater] {
   --mono-areas:    "player" "chapters" "playlist" "below";       /* Player is full width above, so everything stacks under it */
 }
 
-ytd-watch-flexy[is-two-columns_] {
+ytd-watch-flexy[is-two-columns_]:not([fullscreen]) {
   #columns                                        { display: grid !important; grid-template-columns: var(--mono-cols) !important; grid-template-areas: var(--mono-areas) !important; justify-content: center !important; column-gap: var(--mono-gap) !important; row-gap: 0px !important; width: auto !important; max-width: none !important; min-width: 0px !important; margin: 0px !important; padding: var(--mono-gap) 0px 0px !important; } /* One centred grid for the page body */
   #primary, #primary-inner, #secondary, #secondary-inner { display: contents !important; } /* Dissolves YouTube's wrappers so their children become grid items */
   #primary-inner > #player                        { grid-area: player !important; min-width: 0px !important; } /* Player */
@@ -67,14 +67,14 @@ ytd-watch-flexy[is-two-columns_] {
 }
 
 /* Default view: chapters beside the player, ending exactly at its bottom edge */
-ytd-watch-flexy[is-two-columns_]:not([theater]) {
+ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) {
   --ytd-watch-flexy-max-player-width: var(--mono-player-w) !important; /* Lets YouTube's player fill its column */
   --ytd-watch-flexy-min-player-width: var(--mono-player-w) !important; /* Stops YouTube forcing its own minimum player width */
   #secondary-inner ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { contain: size !important; height: auto !important; max-height: none !important; min-height: 0px !important; align-self: stretch !important; overflow: hidden !important; } /* Ignores YouTube's height and stretches to the player row, so it ends at the player's bottom */
 }
 
 /* Theater view: chapters, playlist and #below stack under the full-width player */
-ytd-watch-flexy[is-two-columns_][theater] {
+ytd-watch-flexy[is-two-columns_][theater]:not([fullscreen]) {
   #secondary-inner ytd-engagement-panel-section-list-renderer:not([target-id^="engagement-panel-ads"])[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { justify-self: center !important; width: var(--mono-player-w) !important; margin-bottom: var(--mono-gap) !important; } /* Chapters: player width, centred, YouTube's own height */
   #secondary-inner > :is(ytd-playlist-panel-renderer, :has(ytd-playlist-panel-renderer)) { margin-top: 0px !important; } /* Top gap already comes from the grid's padding or the chapters above */
 }
@@ -106,7 +106,7 @@ iron-selector > yt-chip-cloud-chip-renderer:nth-of-type(2)                      
 ytd-search-filter-group-renderer:first-of-type > ytd-search-filter-renderer:nth-of-type(2),
 ytd-search-filter-group-renderer:first-of-type > ytd-search-filter-renderer:nth-of-type(3) { display: none !important; }    /* Hides second and third options in first search filter group */
 grid-shelf-view-model                                                                 { display: none !important; }       /* Hides Shorts grid shelf (alternate element) */
-.ytp-fullscreen-grid-main-content                                                     { display: none !important; }       /* Hides video grid overlay in fullscreen mode */
+.ytp-fullscreen-grid                                                                  { display: none !important; }       /* Hides the whole "More videos" grid in fullscreen (scrolling down still hides the controls until you scroll back up; CSS can't stop that) */
 .ytp-ce-element                                                                       { display: none !important; }       /* Hides clickable end cards overlaid on video */
 #page-manager:has(> ytd-search:not([hidden]))                                         { margin-left: 0px !important; }    /* Removes left margin on search page left by hidden sidebar (search only; other pages position content around it) */
 a[href*="@"], a[href*="/channel/"]                                                    { pointer-events: none; }           /* Makes channel name and image links unclickable */

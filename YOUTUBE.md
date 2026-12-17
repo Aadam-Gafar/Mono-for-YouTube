@@ -28,13 +28,15 @@ When fullscreen starts:
 - Everything else is hidden by `ytd-watch-flexy[fullscreen] #columns { display: none }` (not `!important`). This leaves the page exactly one screen tall, so it can't scroll, and any earlier scroll position snaps back to the top.
 - About 170ms and 300ms later, YouTube calls `focus()` on `#movie_player`. Depending on timing, this can scroll the player into view.
 
-In fullscreen, the mouse wheel doesn't scroll the page. It scrolls a "More videos" grid inside the player (`.ytp-fullscreen-grid`). While it does, the player gets `ytp-fullscreen-grid-active` and `ytp-grid-scrolling`, and the controls bar (`.ytp-chrome-bottom`) slides up and fades out. Comments never show in fullscreen.
+In fullscreen, the mouse wheel doesn't scroll the page. It scrolls a "More videos" grid inside the player (`.ytp-fullscreen-grid`). While it does, the player gets `ytp-fullscreen-grid-active` and `ytp-grid-scrolling`, and the controls bar (`.ytp-chrome-bottom`) slides up and fades out. Captions are hidden too. Scrolling back up closes the grid and brings the controls back. Comments never show in fullscreen.
+
+YouTube listens for the wheel on `#movie_player` itself (a passive listener), so CSS can't stop the grid opening.
 
 ## What this means for styles.css
 
-- Rules that depend on `[is-two-columns_]` or `:not([theater])` still apply in fullscreen. Add `:not([fullscreen])` where they shouldn't.
-- An `!important` `display` on `#columns` beats YouTube's fullscreen hide rule. The page then stays scrollable, and an earlier scroll position carries into fullscreen.
-- Hiding `.ytp-fullscreen-grid-main-content` empties the grid, but the wheel still opens it. CSS can't stop the wheel.
+- Mono's watch layout is off in fullscreen (`:not([fullscreen])`), so YouTube's own fullscreen CSS runs untouched. Rules that depend on `[is-two-columns_]` or `:not([theater])` match in fullscreen too, so new ones need the same exclusion.
+- An `!important` `display` on `#columns` would beat YouTube's fullscreen hide rule. The page then stays scrollable, and an earlier scroll position carries into fullscreen.
+- Mono hides the whole `.ytp-fullscreen-grid`. Scrolling down still opens the (now invisible) grid, so the controls and captions disappear until you scroll back up. Keeping them on screen would mean overriding several of YouTube's player rules, so that's left alone.
 
 ## Testing tips
 
